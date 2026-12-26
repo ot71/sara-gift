@@ -23,11 +23,11 @@ function SoundControl({audio,film}: {audio:ReturnType<typeof useAudio>;film:bool
     const key=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false)};document.addEventListener('pointerdown',close);document.addEventListener('keydown',key)
     return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',key)}},[open])
   return <div className="sound-control" ref={ref}><button className="header-button" aria-label="Réglages du son" aria-expanded={open} onClick={()=>setOpen(!open)}>{audio.playing&&!audio.muted?<Volume2 size={18}/>:<VolumeX size={18}/>}<span>Musique</span></button>
-    {open&&<div className="sound-popover"><div className="eyebrow"><Music2 size={15}/> AMBIANCE</div><label>Style musical<select value={audio.mode} onChange={e=>audio.changeMode(e.target.value as MusicMode)}><option value="soundtrack">Bent Nass — Ahmed Soultan</option><option value="piano">Piano romantique</option><option value="cinema">Cinématique</option><option value="celebration">Célébration</option></select></label>
+    {open&&<div className="sound-popover"><div className="eyebrow"><Music2 size={15}/> AMBIANCE</div><label>Style musical<select value={audio.mode} onChange={e=>audio.changeMode(e.target.value as MusicMode)}><option value="soundtrack">Bande-son surprise ✨</option><option value="piano">Piano romantique</option><option value="cinema">Cinématique</option><option value="celebration">Célébration</option></select></label>
       <div className="sound-row"><button className="small-pill" disabled={!audio.available||(audio.mode==='soundtrack'&&!film)} onClick={()=>audio.playing?audio.pause():void audio.play()}>{audio.playing?<Pause size={15}/>:<Play size={15}/>} {audio.playing?'Pause':'Écouter'}</button>
       <button className="round-button" aria-label={audio.muted?'Rétablir le son':'Couper le son'} onClick={()=>audio.setMuted(!audio.muted)}>{audio.muted?<VolumeX size={16}/>:<Volume2 size={16}/>}</button></div>
       <label>Volume<input type="range" min="0" max="1" step=".01" value={audio.volume} onChange={e=>audio.setVolume(+e.target.value)}/></label>
-      {audio.mode==='soundtrack'&&!film&&<p>Bent Nass accompagne le film final.</p>}
+      {audio.mode==='soundtrack'&&!film&&<p>La bande-son surprise accompagne le film final.</p>}
       {!audio.available&&<p>Le son est indisponible sur ce navigateur.</p>}</div>}
 
   </div>
