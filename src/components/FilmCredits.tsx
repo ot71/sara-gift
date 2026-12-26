@@ -25,7 +25,7 @@ function CreditText({ messages, dialog = false }: { messages: Messages; dialog?:
   </div>
 }
 
-export function FilmCredits({ messages }: { messages: Messages }) {
+export function FilmCredits({ messages, onPlaybackChange }: { messages: Messages; onPlaybackChange?: (playing: boolean) => void }) {
   const reduced = useReducedMotion()
   const words = [...messages.credits, ...messages.final, ...messages.finalClosing, messages.finalSignature].join(' ').trim().split(/\s+/).length
   const duration = Math.max(90000, Math.round(words / 135 * 60000))
@@ -74,12 +74,12 @@ export function FilmCredits({ messages }: { messages: Messages }) {
       renderAt(p)
       const step = Math.floor(p * 100)
       if (step !== reported) { reported = step; setProgress(step) }
-      if (p >= 1) { updateFrame(1); setPlaying(false); return }
+      if (p >= 1) { updateFrame(1); setPlaying(false); onPlaybackChange?.(false); return }
       frame = requestAnimationFrame(tick)
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [playing, reduced, duration, renderAt, updateFrame])
+  }, [playing, reduced, duration, renderAt, updateFrame, onPlaybackChange])
   useEffect(() => {
     const resize = () => renderAt(elapsed.current / duration)
     window.addEventListener('resize', resize)
@@ -93,12 +93,13 @@ export function FilmCredits({ messages }: { messages: Messages }) {
     updateFrame(clamped)
     renderAt(clamped)
   }
-  const pause = () => setPlaying(false)
+  const pause = () => { setPlaying(false); onPlaybackChange?.(false) }
   const toggle = () => {
     if (!playing && elapsed.current >= duration) seek(0)
     setPlaying(!playing)
+    onPlaybackChange?.(!playing)
   }
-  const replay = () => { seek(0); setPlaying(true) }
+  const replay = () => { seek(0); setPlaying(true); onPlaybackChange?.(true) }
   const onScroll = () => {
     if (playingRef.current && !reduced) return
     const el = reading.current

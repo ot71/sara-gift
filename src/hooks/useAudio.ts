@@ -6,7 +6,7 @@ const chords = [[48,55,59,64],[45,52,59,60],[41,48,55,60],[43,50,57,59],[48,55,6
 const melody = [76,0,74,71,72,0,71,67,69,72,0,76,74,0,71,69,76,79,0,74,71,0,67,71,72,0,69,67,74,71,0,67]
 type Engine = { ctx: AudioContext; master: GainNode; reverb: ConvolverNode; timer: number; step: number; next: number }
 
-export function useAudio(volumeDefault: number) {
+export function useAudio(volumeDefault: number, soundtrackAllowed: boolean) {
   const ref = useRef<Engine | null>(null)
   const track = useRef<HTMLAudioElement | null>(null)
   const attempt = useRef(0)
@@ -56,6 +56,7 @@ export function useAudio(volumeDefault: number) {
   }, [])
 
   const play = useCallback(async () => {
+    if (mode === 'soundtrack' && !soundtrackAllowed) return false
     const current = ++attempt.current
     try {
       if (mode === 'soundtrack') {
@@ -96,11 +97,14 @@ export function useAudio(volumeDefault: number) {
       }
       setAvailable(true); setPlaying(true)
       return true
-    } catch {
-      if (current === attempt.current) { setAvailable(false); setPlaying(false) }
+    } catch (error) {
+      if (current === attempt.current) {
+        setAvailable(error instanceof DOMException && error.name === 'NotAllowedError')
+        setPlaying(false)
+      }
       return false
     }
-  }, [mode, muted, volume, engine, note])
+  }, [mode, muted, volume, engine, note, soundtrackAllowed])
 
   useEffect(() => {
     if (track.current) { track.current.volume = volume; track.current.muted = muted }
