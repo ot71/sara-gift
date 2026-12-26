@@ -25,11 +25,12 @@ function CreditText({ messages, dialog = false }: { messages: Messages; dialog?:
   </div>
 }
 
-export function FilmCredits({ messages, onPlaybackChange }: { messages: Messages; onPlaybackChange?: (playing: boolean) => void }) {
+export function FilmCredits({ messages, onPlaybackChange, cinematic = false, paused = false, onComplete }: { messages: Messages; onPlaybackChange?: (playing: boolean) => void; cinematic?: boolean; paused?: boolean; onComplete?: () => void }) {
   const reduced = useReducedMotion()
   const words = [...messages.credits, ...messages.final, ...messages.finalClosing, messages.finalSignature].join(' ').trim().split(/\s+/).length
   const duration = Math.max(90000, Math.round(words / 135 * 60000))
   const [playing, setPlaying] = useState(true)
+  const active = playing && !paused
   const [progress, setProgress] = useState(0)
   const [frame, setFrame] = useState({ index: 0, previous: -1 })
   const frameIndex = useRef(0)
@@ -55,31 +56,32 @@ export function FilmCredits({ messages, onPlaybackChange }: { messages: Messages
   }, [])
 
   useEffect(() => {
-    if (!playing) return
+    if (!active) return
     const timer = window.setInterval(() => {
       if (document.hidden) return
       const next = (frameIndex.current + 1) % saraConfig.photos.length
       updateFrame((next + 0.02) / saraConfig.photos.length)
     }, reduced ? 8000 : 5000)
     return () => window.clearInterval(timer)
-  }, [playing, reduced, updateFrame, filmRevision])
+  }, [active, reduced, updateFrame, filmRevision])
   useEffect(() => {
-    if (!playing || reduced) return
-    let frame = 0, last = 0, reported = -1
+    if (!active || (reduced && !cinematic)) return
+    let frame = 0, last = 0, reported = -1, lastScroll = -1
     const tick = (now: number) => {
       if (!last) last = now
       if (!document.hidden) elapsed.current = Math.min(duration, elapsed.current + Math.min(now - last, 100))
       last = now
       const p = elapsed.current / duration
-      renderAt(p)
+      const position = reduced ? Math.floor(p * 20) / 20 : p
+      if (!reduced || position !== lastScroll) { renderAt(position); lastScroll = position }
       const step = Math.floor(p * 100)
       if (step !== reported) { reported = step; setProgress(step) }
-      if (p >= 1) { updateFrame(1); setPlaying(false); onPlaybackChange?.(false); return }
+      if (p >= 1) { updateFrame(1); setPlaying(false); onPlaybackChange?.(false); onComplete?.(); return }
       frame = requestAnimationFrame(tick)
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [playing, reduced, duration, renderAt, updateFrame, onPlaybackChange])
+  }, [active, reduced, cinematic, duration, renderAt, updateFrame, onPlaybackChange, onComplete])
   useEffect(() => {
     const resize = () => renderAt(elapsed.current / duration)
     window.addEventListener('resize', resize)
@@ -101,7 +103,7 @@ export function FilmCredits({ messages, onPlaybackChange }: { messages: Messages
   }
   const replay = () => { seek(0); setPlaying(true); onPlaybackChange?.(true) }
   const onScroll = () => {
-    if (playingRef.current && !reduced) return
+    if (playingRef.current && !paused && (cinematic || !reduced)) return
     const el = reading.current
     if (!el) return
     const max = el.scrollHeight - el.clientHeight
@@ -124,26 +126,27 @@ export function FilmCredits({ messages, onPlaybackChange }: { messages: Messages
 
   return <div className="film-credits">
     <div className="credits-stage">
-      <figure className={'credits-film ' + (playing ? 'is-playing' : 'is-paused')}>
+      <figure className={'credits-film ' + (active ? 'is-playing' : 'is-paused')}>
         <div className="credits-frame">
           {previousPhoto && <img className="credits-frame-previous" src={previousPhoto.src} alt="" aria-hidden="true"/>}
           <img key={photo.id} className="credits-frame-current" src={photo.src} alt={photo.title} draggable={false}/>
         </div>
         <figcaption className="credits-film-caption">
-          <button type="button" aria-label="Photo précédente" disabled={frame.index === 0} onClick={() => showFrame(frame.index - 1)}><ChevronLeft size={17}/></button>
+          {!cinematic && <button type="button" aria-label="Photo précédente" disabled={frame.index === 0} onClick={() => showFrame(frame.index - 1)}><ChevronLeft size={17}/></button>}
           <span><small>PLAN {String(frame.index + 1).padStart(2, '0')} / {String(saraConfig.photos.length).padStart(2, '0')}</small><strong>{photo.title}</strong></span>
-          <button type="button" aria-label="Photo suivante" disabled={frame.index === saraConfig.photos.length - 1} onClick={() => showFrame(frame.index + 1)}><ChevronRight size={17}/></button>
+          {!cinematic && <button type="button" aria-label="Photo suivante" disabled={frame.index === saraConfig.photos.length - 1} onClick={() => showFrame(frame.index + 1)}><ChevronRight size={17}/></button>}
         </figcaption>
       </figure>
       <div className="credits-reading" ref={reading} tabIndex={0} role="region" aria-label="Message de fin défilant"
-        onWheel={pause} onTouchStart={pause} onKeyDown={e => {
+        onWheel={cinematic ? undefined : pause} onTouchStart={cinematic ? undefined : pause} onKeyDown={e => {
+          if (cinematic) return
           e.stopPropagation()
           if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) pause()
         }} onScroll={onScroll}>
         <CreditText messages={messages}/>
       </div>
     </div>
-    <div className="credits-controls">
+    {!cinematic && <div className="credits-controls">
       <button className="credits-control" onClick={toggle} aria-label={playing ? 'Pause du générique' : 'Lire le générique'}>
         {playing ? <Pause size={17}/> : <Play size={17}/>}<span>{playing ? 'Pause' : 'Lecture'}</span>
       </button>
@@ -152,8 +155,8 @@ export function FilmCredits({ messages, onPlaybackChange }: { messages: Messages
         <input type="range" min="0" max="100" value={progress} onChange={e => { pause(); seek(Number(e.target.value) / 100) }}/>
       </label>
       <button className="credits-control" onClick={showText}><BookOpen size={17}/><span>Lire le message</span></button>
-    </div>
-    {reduced && <p className="credits-help">Les photos défilent automatiquement. Fais défiler le message à ton rythme.</p>}
+    </div>}
+    {!cinematic && reduced && <p className="credits-help">Les photos défilent automatiquement. Fais défiler le message à ton rythme.</p>}
     <dialog className="credits-dialog" aria-label="Le message de fin" ref={dialog} onClick={e => {
       if (e.target === e.currentTarget) dialog.current?.close()
     }}>
