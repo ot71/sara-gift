@@ -1,0 +1,66 @@
+@media (max-width:1000px) {
+  .header-center { display:none }
+  .portal-annotation { display:none }
+  .chapter-label { display:none }
+  .split-scene { gap:25px }
+}
+@media (max-width:640px) {
+  .site-header,.experience-footer { margin-inline:18px }
+  .site-header { height:61px;flex-basis:61px }
+  .brand { gap:7px;font-size:22px }.brand-mark { width:32px;height:32px }.brand-mark svg { width:18px }
+  .brand small { font-size:9px }.brand i { height:14px }
+  .header-actions { gap:6px }.header-button { width:36px;height:36px;min-height:0;padding:0;justify-content:center }.header-button span { display:none }
+  .experience-main { padding:18px 18px 24px;align-items:center }
+  .portal-scene { gap:7px;padding:0 }
+  .portal-visual { height:clamp(235px,36svh,340px);margin:-4px auto -10px }
+  .portal-title { font-size:clamp(74px,22vw,112px);margin-bottom:5px }
+  .portal-scene .cinematic-paragraph { font-size:22px;max-width:32ch;margin:5px 0 }
+  .pill-button { min-height:45px;font-size:12px;padding-left:17px;gap:10px }.pill-arrow { width:34px;height:34px }
+  .hidden-star { top:0;right:0 }
+  .experience-footer { display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:9px 0 max(9px,env(safe-area-inset-bottom));min-height:60px }
+  .chapter-indicator { grid-column:1;grid-row:1 }.chapter-indicator strong { font-size:14px }
+  .progress-track { grid-column:1/-1;grid-row:2;width:100%;gap:4px }
+  .footer-actions { grid-column:2;grid-row:1;gap:5px }.footer-actions .round-button { width:29px;height:29px }
+  .surprise-trigger span { display:none }.surprise-trigger { padding:5px }.next-button { padding:6px 8px;font-size:10px }
+  .split-scene { display:flex;flex-direction:column;gap:10px;min-height:0;align-items:stretch }
+  .split-copy { gap:12px }.split-copy .cinematic-title,.cinematic-title { font-size:clamp(44px,12vw,66px) }
+  .split-scene>.magic-art,.flower-interaction,.heart-visual { height:clamp(210px,32svh,300px);max-height:none;order:-1 }
+  .flower-interaction { max-width:350px;align-self:center;aspect-ratio:auto;width:100% }
+  .flower-interaction .magic-art { width:85%;height:100% }.petal-target { width:32px;height:32px }.petal-target svg { width:13px }
+  .compliment-card,.wish-card { font-size:22px;padding:13px 15px;min-height:60px }
+  .centered-scene,.wishes-scene { min-height:0;gap:12px }.celebration-orb { height:190px;margin:0 }
+  .glass-countdown { gap:10px;width:100%;margin:12px 0 }.glass-unit { gap:8px;font-size:8px;letter-spacing:.09em;flex:1 }
+  .glass-unit b { display:none }.glass-cube { width:100%;max-width:86px;border-radius:12px }.cube-number { font-size:37px }
+  .wide-scene,.wishes-scene { gap:9px }.wide-scene>.cinematic-title,.wishes-scene>.cinematic-title { font-size:clamp(42px,11vw,64px) }
+  .gallery-top { align-items:flex-start;flex-direction:column;gap:5px }.mode-tabs { border-radius:15px;gap:1px }.mode-tabs button { font-size:10px;padding:6px 8px }
+  .gallery-display { height:clamp(245px,38svh,360px);border-radius:16px }.central-photo { inset:5% 4% }.mode-spotlight .central-photo { inset:5% 9% }
+  .gallery-caption { gap:8px;margin-top:9px }.gallery-caption h3 { font-size:25px }.gallery-caption p { font-size:12px }
+  .gallery-controls { gap:4px }.gallery-controls .round-button { width:31px;height:31px }
+  .float-card { width:31%;left:34.5%;height:65%;top:17.5% }.float-0 { transform:translateX(-98%) rotate(-10deg) translateZ(-55px) }.float-1 { transform:translateX(-52%) rotate(-5deg) translateZ(-25px) }
+  .float-3 { transform:translateX(52%) rotate(5deg) translateZ(-25px) }.float-4 { transform:translateX(98%) rotate(10deg) translateZ(-55px) }
+  .photo-card { padding:4px;border-radius:8px }.photo-card span { font-size:12px }
+  .exploded-card { width:30%;left:35%;height:60%;top:20% }.ring-card { width:27%;left:36.5%;height:60%;top:20% }
+  .portrait-card { height:clamp(245px,37svh,350px);width:min(250px,68vw) }.portrait-show { padding-top:10px;gap:10px }
+  .cinema-screen { height:clamp(225px,34svh,350px);border-width:3px }.film-line { font-size:21px;padding:9px 2px }
+  .film-controls { gap:6px }.film-controls .text-action { font-size:11px }
+  .wish-sky { height:260px }.wish-star { width:35px;height:35px }.wish-star svg { max-width:24px }
+  .heart-visual { height:260px }.letter-paper { padding:14px;gap:8px }
+  .final-scene { min-height:420px;gap:10px;padding:75px 0 60px }.final-name { font-size:clamp(80px,23vw,125px) }
+  .final-photos img { width:48px;height:62px;border-width:2px }.final-photos img:nth-child(5),.final-photos img:nth-child(6) { display:none }
+  .final-photos img:nth-child(1),.final-photos img:nth-child(2) { top:0 }.final-photos img:nth-child(3),.final-photos img:nth-child(4) { bottom:0 }.final-secret { right:0;top:43% }
+  .surprise-dialog[open] { grid-template-columns:1fr;gap:5px }.surprise-image { height:31svh;min-height:130px }.surprise-copy { padding:8px;gap:7px }.surprise-copy h2 { font-size:29px }
+  .music-offer,.sound-popover { right:-40px }.preview-tools { right:4px;bottom:3px }
+  .preview-tools summary { font-size:9px;padding:3px 5px }
+}
+@supports not (left:calc(1% + cos(0deg)*1%)) {
+  .petal-target { left:calc(50% + var(--fallback-x,0%));top:calc(50% + var(--fallback-y,0%)) }
+}
+@media (max-height:650px) and (min-width:641px) {
+  .site-header,.experience-footer { min-height:56px }.site-header { height:56px;flex-basis:56px }
+  .experience-main { padding-block:12px }.portal-visual { height:235px }.portal-title { font-size:85px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ambient-petals,.tunnel-ring { display:none }
+  .magic-art,.infinite-ring,.ambient-star { animation:none!important }
+  .flower-petal { transition:none }.typing-line { clip-path:none }
+}

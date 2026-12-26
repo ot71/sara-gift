@@ -1,0 +1,83 @@
+.closing-scene { width:min(850px,100%);margin:auto;display:grid;gap:14px;justify-items:center }
+.closing-scene>.eyebrow { justify-content:center }
+.film-credits { width:100%;border:1px solid #e9cfaf;border-radius:24px;overflow:hidden;background:#241a30;box-shadow:0 20px 55px #69497147 }
+.credits-stage { position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#543b61 0%,#33243f 55%,#211929 100%);color:#fff1e5 }
+.credits-stage:after { content:'';position:absolute;inset:0;pointer-events:none;opacity:.14;background-image:radial-gradient(#fff 0.7px,transparent 1px);background-size:39px 43px }
+.credits-reading { position:relative;z-index:1;height:clamp(320px,54svh,540px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#a77d99 transparent;overscroll-behavior:contain;outline-offset:-4px }
+.credits-copy { width:min(680px,100%);margin:auto;text-align:center;padding:clamp(32px,6vh,65px) clamp(22px,5vw,62px) 22%;display:grid;gap:clamp(22px,3.5vh,38px);font-family:var(--serif);font-size:clamp(24px,2.25vw,32px);line-height:1.4;color:#fff0e7 }
+.credits-copy p { margin:0 }
+.credits-label,.credits-ending small { font:600 10px 'Manrope',sans-serif;letter-spacing:.24em;color:#f2c990 }
+.credits-copy h1,.credits-copy h2,.credits-copy h3 { margin:0;font-weight:500;line-height:1.05;color:#ffe5c1;text-shadow:0 0 30px #f5c5b466 }
+.credits-copy h1,.credits-dialog .credits-copy h2 { font-size:clamp(45px,6.5vw,86px) }
+.credits-copy strong { color:#ffe2c3;font-weight:600 }
+.credits-ending { display:grid;gap:20px;justify-items:center;color:#ffe4c4 }
+.credits-ending span { font-size:38px }
+.credits-ending h2,.credits-ending h3 { font-size:clamp(36px,5vw,65px) }
+.credits-ending small { margin-top:12px }
+.credits-controls,.closing-actions { display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px }
+.credits-controls { padding:12px;background:#302339;border-top:1px solid #78596e;color:#fff0e7 }
+.credits-control { display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #8c6c82;border-radius:18px;font-size:12px;color:#ffead4 }
+.credits-control:hover { background:#ffffff17 }
+.credits-control:disabled { opacity:.55;cursor:default }
+.credits-progress { flex:1 1 110px;max-width:250px;display:flex;align-items:center }
+.credits-progress input { width:100%;accent-color:#f5d38b }
+.credits-help,.closing-secret { color:var(--muted);font-size:14px;text-align:center }
+.credits-help { color:#efd2c9;padding:0 12px 10px }
+.closing-star { display:inline-flex;align-items:center;gap:7px;color:var(--berry);font-size:13px;padding:9px }
+.closing-secret { font:italic 500 24px var(--serif);color:var(--berry) }
+.credits-dialog { width:min(660px,92vw);max-height:85svh;overflow:auto;border:1px solid #fff;border-radius:20px;padding:clamp(20px,4vw,38px);background:#fff7fa;color:#49334f;box-shadow:0 20px 60px #4d355a55 }
+.credits-dialog-top { display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--berry);margin-bottom:14px }
+.credits-dialog .credits-copy { padding:10px 0 16px;color:#49334f;font-size:clamp(21px,2.6vw,27px) }
+.credits-dialog .credits-copy h2,.credits-dialog .credits-copy h3,.credits-dialog .credits-copy strong,.credits-dialog .credits-ending { color:var(--berry);text-shadow:none }
+.credits-dialog .credits-label,.credits-dialog .credits-ending small { color:var(--berry) }
+.sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0 }
+@media(max-width:640px) {
+  .closing-scene { gap:10px }
+  .film-credits { border-radius:16px }
+  .credits-reading { height:clamp(280px,48svh,420px) }
+  .credits-copy { font-size:24px;padding-inline:20px;gap:22px }
+  .credits-controls { gap:5px;padding:8px }
+  .credits-control { font-size:11px;padding:7px 8px }
+  .credits-progress { flex-basis:70px }
+}
+
+/* Photographs appear in sequence alongside the closing message. */
+.credits-stage { display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) }
+.credits-film { position:relative;z-index:1;margin:0;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px 14px;background:linear-gradient(145deg,#211826,#35273b 55%,#201725);border-right:1px solid #8c6c82 }
+.credits-frame { position:relative;width:100%;height:clamp(255px,43svh,435px);overflow:hidden;background:radial-gradient(ellipse,#49344e,#211825 75%);border:1px solid #9d7b70;border-radius:3px }
+.credits-frame img { position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block }
+.credits-frame-current { background:#211825;animation:credits-photo-in 1.1s ease both }
+@keyframes credits-photo-in { from { opacity:0 } to { opacity:1 } }
+.credits-film-caption { display:flex;align-items:center;justify-content:space-between;gap:6px;color:#ffe3c2;text-align:center }
+.credits-film-caption span { display:grid;gap:2px;min-width:0 }
+.credits-film-caption small { font:600 10px 'Manrope',sans-serif;letter-spacing:.16em;color:#e4bc8e }
+.credits-film-caption strong { font:500 20px/1.1 var(--serif) }
+.credits-film-caption button { flex:none;display:grid;place-items:center;width:30px;height:30px;border:1px solid #8c6c82;border-radius:50%;color:#ffe3c2 }
+.credits-film-caption button:disabled { opacity:.35;cursor:default }
+.credits-film-caption button:not(:disabled):hover { background:#ffffff18 }
+.credits-reading { height:calc(clamp(255px,43svh,435px) + 76px) }
+@media(max-width:640px) {
+  .credits-stage { grid-template-columns:1fr }
+  .credits-film { padding:10px 12px;gap:6px;border-right:0;border-bottom:1px solid #8c6c82 }
+  .credits-frame { height:clamp(200px,32svh,290px) }
+  .credits-film-caption strong { font-size:18px }
+  .credits-film-caption button { width:26px;height:26px }
+  .credits-reading { height:clamp(240px,35svh,340px) }
+  .credits-copy { padding-top:24px }
+}
+@media(prefers-reduced-motion:reduce) { .credits-frame-current { animation:none } }
+
+/* A gentle camera movement accompanies each automatically changing photograph. */
+.credits-frame-current { animation:credits-photo-in 1.1s ease both,credits-photo-drift 5s linear both }
+@keyframes credits-photo-drift { from { transform:scale(.96) } to { transform:scale(1) } }
+.credits-film.is-paused .credits-frame-current { animation-play-state:running,paused }
+@media(prefers-reduced-motion:reduce) {
+  .credits-frame-current { animation:none }
+}
+
+.credits-frame-previous { animation:credits-photo-out 1.1s ease forwards }
+@keyframes credits-photo-out { from { opacity:1 } to { opacity:0 } }
+@media(prefers-reduced-motion:reduce) { .credits-frame-previous { display:none } }
+
+.credits-signature { font-style:italic;color:#f2c990;font-size:.9em }
+.credits-dialog .credits-signature { color:var(--berry) }

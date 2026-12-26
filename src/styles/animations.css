@@ -1,0 +1,36 @@
+@keyframes petal-drift { 0% { transform:translate(0,-20px) rotate(0);opacity:0 } 10% { opacity:.48 } 90% { opacity:.38 } 100% { transform:translate(95px,105vh) rotate(280deg);opacity:0 } }
+.ambient-star { animation:star-shimmer 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center }
+.ambient-star:nth-child(3n) { animation-delay:-2s }
+@keyframes star-shimmer { from { opacity:.5 } to { opacity:1;filter:drop-shadow(0 0 4px #fff) } }
+@keyframes orb-float { from { transform:translateY(-4px) rotate(-1deg) } to { transform:translateY(5px) rotate(1deg) } }
+.title-visible.title-letters span { display:inline-block;animation:letter-light var(--title-duration,1s) cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--title-delay,0s) + var(--letter)*.12s) }
+.title-visible:not(.title-letters) > span { display:inline-block;animation:title-reveal var(--title-duration,1s) var(--title-delay,0s) both }
+.title-depth > span { animation-name:title-depth!important }
+.title-light > span { animation-name:title-light!important }
+.title-glow { text-shadow:0 0 24px #ffffff99 }
+@keyframes letter-light { from { opacity:0;transform:translateY(18px) scale(.88);filter:blur(8px) } 65% { opacity:1;filter:blur(0) } to { opacity:1;transform:none;filter:blur(0) } }
+@keyframes title-reveal { from { clip-path:inset(0 100% 0 0);opacity:0 } to { clip-path:inset(0);opacity:1 } }
+@keyframes title-depth { from { opacity:0;transform:perspective(600px) translateZ(-80px) } to { opacity:1;transform:perspective(600px) translateZ(0) } }
+@keyframes title-light { from { opacity:0;filter:blur(7px);transform:translateY(8px) } to { opacity:1;filter:blur(0);transform:translateY(0) } }
+.cinematic-paragraph { animation:paragraph-in .8s var(--paragraph-delay,0s) both }
+@keyframes paragraph-in { from { opacity:0;transform:translateY(7px) } to { opacity:1;transform:none } }
+.typing-line { animation:typing 2.3s var(--paragraph-delay,.4s) steps(47,end) both }
+@keyframes typing { from { clip-path:inset(0 100% 0 0);opacity:1 } to { clip-path:inset(0);opacity:1 } }
+.transition-veil { display:none;position:fixed;inset:0;z-index:40;place-items:center;pointer-events:all;overflow:hidden;color:#fff8e9;
+ background:radial-gradient(circle,#fff 0%,#ffe0ef 14%,#f8d3ac 36%,#d6e9ff 64%,#e4d5ff 100%) }
+.transition-veil svg { filter:drop-shadow(0 0 18px #fff) }
+.tunnel-ring,.tunnel-ring:before,.tunnel-ring:after { position:absolute;inset:25%;border:2px solid #ffffffb0;border-radius:50%;animation:tunnel 1.3s ease-out infinite }
+.tunnel-ring:before,.tunnel-ring:after { content:'';inset:0;animation-delay:.3s }
+.tunnel-ring:after { animation-delay:.6s }
+@keyframes tunnel { from { transform:scale(.08);opacity:0 } 25% { opacity:.9 } to { transform:scale(4);opacity:0 } }
+.particle-canvas { position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60 }
+.cube-number { animation:cube-tick .45s ease both }
+@keyframes cube-tick { from { opacity:.25;transform:translateY(9px) rotateX(-30deg) } to { opacity:1;transform:none } }
+.cube-spark { position:absolute;right:9px;top:9px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 9px 3px #f6bd7d;animation:spark-tick .7s ease-out both }
+@keyframes spark-tick { from { transform:scale(1.8);opacity:1 } to { transform:scale(.35);opacity:.45 } }
+.count-pop { animation:count-pop .7s ease both }
+@keyframes count-pop { from { opacity:0;transform:scale(1.6);filter:blur(5px) } to { opacity:1;transform:scale(1);filter:blur(0) } }
+@media (prefers-reduced-motion:reduce) {
+ *,*:before,*:after { animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important }
+ .typing-line { clip-path:none!important }
+}
