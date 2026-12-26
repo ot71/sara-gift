@@ -91,6 +91,8 @@ try{
   assert.equal(await audioPage.evaluate(()=>!!window.testPlayingAudio),false)
   await audioPage.getByRole('button',{name:'Réglages du son'}).click()
   assert.ok(await audioPage.getByRole('button',{name:'Écouter',exact:true}).isDisabled())
+  await audioPage.getByLabel('Style musical').selectOption('piano')
+  await audioPage.getByRole('button',{name:'Écouter',exact:true}).click()
   await audioPage.getByRole('button',{name:'Réglages du son'}).click()
   await audioPage.getByRole('button',{name:'Chapitres',exact:true}).click()
   await audioPage.locator('.chapter-list button').filter({hasText:'Le grand final'}).click()

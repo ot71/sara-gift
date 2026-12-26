@@ -23,13 +23,11 @@ function SoundControl({audio,film}: {audio:ReturnType<typeof useAudio>;film:bool
     const key=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false)};document.addEventListener('pointerdown',close);document.addEventListener('keydown',key)
     return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',key)}},[open])
   return <div className="sound-control" ref={ref}><button className="header-button" aria-label="Réglages du son" aria-expanded={open} onClick={()=>setOpen(!open)}>{audio.playing&&!audio.muted?<Volume2 size={18}/>:<VolumeX size={18}/>}<span>Musique</span></button>
-    {open&&<div className="sound-popover"><div className="eyebrow"><Music2 size={15}/> AMBIANCE</div><label>Style musical<select value={audio.mode} onChange={e=>audio.changeMode(e.target.value as MusicMode)}><option value="soundtrack">Bande-son surprise ✨</option><option value="piano">Piano romantique</option><option value="cinema">Cinématique</option><option value="celebration">Célébration</option></select></label>
+    {open&&<div className="sound-popover"><div className="eyebrow"><Music2 size={15}/> AMBIANCE</div><label>Style musical<select value={audio.mode} onChange={e=>audio.changeMode(e.target.value as MusicMode)}><option value="soundtrack" hidden disabled></option><option value="piano">Piano romantique</option><option value="cinema">Cinématique</option><option value="celebration">Célébration</option></select></label>
       <div className="sound-row"><button className="small-pill" disabled={!audio.available||(audio.mode==='soundtrack'&&!film)} onClick={()=>audio.playing?audio.pause():void audio.play()}>{audio.playing?<Pause size={15}/>:<Play size={15}/>} {audio.playing?'Pause':'Écouter'}</button>
       <button className="round-button" aria-label={audio.muted?'Rétablir le son':'Couper le son'} onClick={()=>audio.setMuted(!audio.muted)}>{audio.muted?<VolumeX size={16}/>:<Volume2 size={16}/>}</button></div>
       <label>Volume<input type="range" min="0" max="1" step=".01" value={audio.volume} onChange={e=>audio.setVolume(+e.target.value)}/></label>
-      {audio.mode==='soundtrack'&&!film&&<p>La bande-son surprise accompagne le film final.</p>}
       {!audio.available&&<p>Le son est indisponible sur ce navigateur.</p>}</div>}
-
   </div>
 }
 function PreviewTools({index,go,replay,m,setM}: {index:number;go:(n:number)=>void;replay:()=>void;m:Messages;setM:(m:Messages)=>void}){
@@ -51,7 +49,8 @@ function PreviewTools({index,go,replay,m,setM}: {index:number;go:(n:number)=>voi
   </div></details>
 }
 function Experience(){
-  const manager=useSceneManager(),{index,go}=manager,scene=scenes[index],film=scene.id==='final',audio=useAudio(saraConfig.music.volume,film),{surprise}=useMagic()
+  const onFilmEnter=useRef(()=>{}),startedOnNavigation=useRef(false)
+  const manager=useSceneManager(onFilmEnter),{index,go}=manager,scene=scenes[index],film=scene.id==='final',audio=useAudio(saraConfig.music.volume,film),{surprise}=useMagic()
   const [m,setM]=useState(loadMessages),audioRef=useRef(audio),dialog=useRef<HTMLDialogElement>(null),reduced=useReducedMotion()
   useEffect(()=>{document.title=scene.label+' — Sara 2027'},[scene.label])
   useEffect(()=>{const handler=(e:KeyboardEvent)=>{
@@ -60,10 +59,12 @@ function Experience(){
     if(e.key==='ArrowLeft'&&index>0)go(index-1)
   };window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[index,go])
   audioRef.current=audio
+  onFilmEnter.current=()=>{startedOnNavigation.current=true;void audioRef.current.startSoundtrack()}
   useEffect(()=>{
     if(!film)return
-    if(audioRef.current.mode==='soundtrack')void audioRef.current.play()
-    return()=>{if(audioRef.current.mode==='soundtrack')audioRef.current.pause()}
+    if(startedOnNavigation.current)startedOnNavigation.current=false
+    else void audioRef.current.startSoundtrack()
+    return()=>{audioRef.current.pause()}
   },[film])
   return <div className={'app-shell theme-'+scene.theme+' scene-'+(index+1)}>
     <Atmosphere night={scene.theme==='night'}/>

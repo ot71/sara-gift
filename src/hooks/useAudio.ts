@@ -55,24 +55,38 @@ export function useAudio(volumeDefault: number, soundtrackAllowed: boolean) {
     setPlaying(false)
   }, [])
 
+  const startSoundtrack = useCallback(async () => {
+    const current = ++attempt.current
+    setMode('soundtrack')
+    const e = ref.current
+    if (e) { clearInterval(e.timer); e.master.gain.setTargetAtTime(0, e.ctx.currentTime, .06) }
+    if (!track.current) {
+      const audio = new Audio('/audio/bent-nass.m4a')
+      audio.loop = true
+      audio.preload = 'metadata'
+      track.current = audio
+    }
+    const audio = track.current
+    audio.volume = volume; audio.muted = muted
+    try {
+      await audio.play()
+      if (current !== attempt.current) return false
+      setAvailable(true); setPlaying(true)
+      return true
+    } catch (error) {
+      if (current === attempt.current) {
+        setAvailable(error instanceof DOMException && error.name === 'NotAllowedError')
+        setPlaying(false)
+      }
+      return false
+    }
+  }, [volume, muted])
+
   const play = useCallback(async () => {
     if (mode === 'soundtrack' && !soundtrackAllowed) return false
+    if (mode === 'soundtrack') return startSoundtrack()
     const current = ++attempt.current
     try {
-      if (mode === 'soundtrack') {
-        const e = ref.current
-        if (e) { clearInterval(e.timer); e.master.gain.setTargetAtTime(0, e.ctx.currentTime, .06) }
-        if (!track.current) {
-          const audio = new Audio('/audio/bent-nass.m4a')
-          audio.loop = true
-          audio.preload = 'metadata'
-          track.current = audio
-        }
-        const audio = track.current
-        audio.volume = volume; audio.muted = muted
-        await audio.play()
-        if (current !== attempt.current) { audio.pause(); return false }
-      } else {
         track.current?.pause()
         const e = engine()
         await e.ctx.resume()
@@ -94,7 +108,6 @@ export function useAudio(volumeDefault: number, soundtrackAllowed: boolean) {
           }
         }
         tick(); e.timer = window.setInterval(tick, 70)
-      }
       setAvailable(true); setPlaying(true)
       return true
     } catch (error) {
@@ -104,7 +117,7 @@ export function useAudio(volumeDefault: number, soundtrackAllowed: boolean) {
       }
       return false
     }
-  }, [mode, muted, volume, engine, note, soundtrackAllowed])
+  }, [mode, muted, volume, engine, note, soundtrackAllowed, startSoundtrack])
 
   useEffect(() => {
     if (track.current) { track.current.volume = volume; track.current.muted = muted }
@@ -130,5 +143,5 @@ export function useAudio(volumeDefault: number, soundtrackAllowed: boolean) {
     const e = ref.current
     if (e) { clearInterval(e.timer); void e.ctx.close() }
   }, [])
-  return { playing, muted, volume, mode, available, play, pause, setMuted, setVolume, changeMode, sound }
+  return { playing, muted, volume, mode, available, play, startSoundtrack, pause, setMuted, setVolume, changeMode, sound }
 }
