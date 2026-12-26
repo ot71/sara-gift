@@ -80,6 +80,21 @@ try{
   await cinema.getByRole('button',{name:'Lire le message'}).click()
   await cinema.getByRole('dialog',{name:'Le message de fin'}).waitFor()
   await cinema.close()
+  const audioPage=await browser.newPage({reducedMotion:'reduce'})
+  audioPage.on('pageerror',e=>errors.push(e.message))
+  await audioPage.addInitScript(()=>{
+    const play=HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play=function(...args){window.testPlayingAudio=this;return play.apply(this,args)}
+  })
+  await audioPage.goto('http://127.0.0.1:4187/?preview=1')
+  await audioPage.getByRole('button',{name:'Découvrir ma surprise ✨'}).click()
+  await audioPage.waitForFunction(()=>window.testPlayingAudio?.currentTime>.1,{},{timeout:15000})
+  assert.match(await audioPage.evaluate(()=>window.testPlayingAudio.src),/\/audio\/bent-nass\.m4a$/)
+  await audioPage.getByRole('button',{name:'Réglages du son'}).click()
+  assert.equal(await audioPage.getByLabel('Style musical').inputValue(),'soundtrack')
+  await audioPage.getByRole('button',{name:'Pause',exact:true}).click()
+  assert.ok(await audioPage.evaluate(()=>window.testPlayingAudio.paused))
+  await audioPage.close()
   assert.deepEqual(errors,[])
   console.log('Générique, message, parcours et affichages mobile et ordinateur vérifiés.')
 }finally{await browser?.close();server.kill()}

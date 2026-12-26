@@ -22,7 +22,7 @@ npm run preview
 
 Le portail, le compte à rebours, la célébration, la fleur, les vœux, le cœur, le cadeau et la lettre précèdent le film. Les photos du film défilent automatiquement avec des fondus et un léger mouvement. Le message défile à son propre rythme. Une dernière page présente l’invitation pour demain.
 
-Le lecteur propose une pause, une reprise, un curseur et une lecture intégrale. Avec la préférence de mouvement réduit, les photos changent sans animation et le texte se lit manuellement. La musique est facultative.
+Le lecteur propose une pause, une reprise, un curseur et une lecture intégrale. Avec la préférence de mouvement réduit, les photos changent sans animation et le texte se lit manuellement. La piste Bent Nass d’Ahmed Soultan démarre à l’ouverture du parcours après le clic sur le portail. La musique et son volume restent réglables dans le lecteur.
 
 ## Personnaliser
 
