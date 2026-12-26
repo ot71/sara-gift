@@ -65,7 +65,7 @@ export function FilmCredits({ messages, onPlaybackChange, cinematic = false, pau
     return () => window.clearInterval(timer)
   }, [active, reduced, updateFrame, filmRevision])
   useEffect(() => {
-    if (!active || (reduced && !cinematic)) return
+    if (!active) return
     let frame = 0, last = 0, reported = -1, lastScroll = -1
     const tick = (now: number) => {
       if (!last) last = now
@@ -103,7 +103,7 @@ export function FilmCredits({ messages, onPlaybackChange, cinematic = false, pau
   }
   const replay = () => { seek(0); setPlaying(true); onPlaybackChange?.(true) }
   const onScroll = () => {
-    if (playingRef.current && !paused && (cinematic || !reduced)) return
+    if (playingRef.current && !paused) return
     const el = reading.current
     if (!el) return
     const max = el.scrollHeight - el.clientHeight
