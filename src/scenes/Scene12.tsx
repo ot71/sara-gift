@@ -14,7 +14,7 @@ export default function Scene12({m,next,audio}:SceneProps){
     <FilmCredits messages={m} onPlaybackChange={filmMusic}/>
     <div className="closing-actions">
       {mode==='soundtrack'&&!audio.playing&&<button className="closing-star" onClick={()=>void play()}><Music2 size={18}/> Écouter Bent Nass</button>}
-      <Action effect="stars" onClick={next}>DÉCOUVRIR L’INVITATION</Action>
+      <Action effect="stars" onClick={next}>DÉCOUVRIR LE DERNIER MESSAGE</Action>
       <button className="closing-star" aria-label="Ouvrir la dernière étoile" onClick={()=>{setSecret(v=>!v);burst({type:'firework',intensity:'high',duration:2600})}}><Sparkles size={20}/> Une dernière étoile</button>
     </div>
     {secret&&<p className="closing-secret" role="status">{m.secret}</p>}

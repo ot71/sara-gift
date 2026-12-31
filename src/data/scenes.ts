@@ -9,6 +9,6 @@ export const scenes = [
   {id:'gift',label:'Le cadeau champagne',theme:'peach'},
   {id:'letter',label:'La lettre secrète',theme:'pink'},
   {id:'final',label:'Le grand final',theme:'pearl'},
-  {id:'invitation',label:'Une invitation pour demain',theme:'pink'}
+  {id:'invitation',label:'Le dernier message',theme:'pink'}
 ] as const
 export type SceneId=typeof scenes[number]['id']

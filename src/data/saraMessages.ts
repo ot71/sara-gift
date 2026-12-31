@@ -61,7 +61,6 @@ Bonne année, Sara.`,
   closingInvitation: [
   "Encore une fois, bonne année Sara ✨",
   "Je te souhaite une année pleine de bonheur, de santé et de belles surprises.",
-  "Et si tu es libre demain, j’aimerais beaucoup te voir, même juste cinq minutes, pour te souhaiter tout ça en personne et commencer l’année par un joli sourire🤍 et un petit moment agréable. 😊"
 ],
   finalSignature: "Avec beaucoup de douceur… 🤍",
   secret: "Tu vois ce sourire ? C’était le plus beau plan de tout le film."

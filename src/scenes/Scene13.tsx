@@ -2,9 +2,9 @@ import type { SceneProps } from './types'
 import { Action, Kicker } from '../components/SceneUI'
 
 export default function Scene13({ m, restart }: SceneProps) {
-  const [greeting, wishes, invitation] = m.closingInvitation
+  const [greeting, wishes] = m.closingInvitation
   return <div className="invitation-scene">
-    <Kicker>UNE DERNIÈRE INVITATION</Kicker>
+    <Kicker>UN DERNIER MOT</Kicker>
     <div className="invitation-card">
       <svg className="invitation-art" viewBox="0 0 220 92" aria-hidden="true">
         <g className="invitation-sparkles" fill="currentColor">
@@ -17,7 +17,6 @@ export default function Scene13({ m, restart }: SceneProps) {
       </svg>
       <h1>{greeting}</h1>
       <p>{wishes}</p>
-      <p className="invitation-request">{invitation}</p>
     </div>
     <Action effect="portal" onClick={restart}>RECOMMENCER CETTE MAGIE</Action>
   </div>
