@@ -49,7 +49,7 @@ function PreviewTools({index,go,replay,m,setM}: {index:number;go:(n:number)=>voi
   </div></details>
 }
 function Experience(){
-  const onFilmEnter=useRef(()=>{}),startedOnNavigation=useRef(false)
+  const onFilmEnter=useRef(()=>{}),startedOnNavigation=useRef(false),fullscreenOwned=useRef(false),filmActive=useRef(false)
   const manager=useSceneManager(onFilmEnter),{index,go}=manager,scene=scenes[index],film=scene.id==='final',audio=useAudio(saraConfig.music.volume,film),{surprise}=useMagic()
   const [m,setM]=useState(loadMessages),audioRef=useRef(audio),dialog=useRef<HTMLDialogElement>(null),reduced=useReducedMotion()
   useEffect(()=>{document.title=scene.label+' — Sara 2027'},[scene.label])
@@ -59,12 +59,20 @@ function Experience(){
     if(e.key==='ArrowLeft'&&index>0)go(index-1)
   };window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[index,go])
   audioRef.current=audio
-  onFilmEnter.current=()=>{startedOnNavigation.current=true;void audioRef.current.startSoundtrack()}
+  const enterFullscreen=()=>{
+    filmActive.current=true
+    if(document.fullscreenElement||!document.documentElement.requestFullscreen||navigator.userActivation?.isActive===false)return
+    void document.documentElement.requestFullscreen().then(()=>{
+      fullscreenOwned.current=true
+      if(!filmActive.current&&document.fullscreenElement){fullscreenOwned.current=false;void document.exitFullscreen().catch(()=>{})}
+    }).catch(()=>{/* The film still fills the viewport. */})
+  }
+  onFilmEnter.current=()=>{startedOnNavigation.current=true;enterFullscreen();void audioRef.current.startSoundtrack()}
   useEffect(()=>{
     if(!film)return
     if(startedOnNavigation.current)startedOnNavigation.current=false
-    else void audioRef.current.startSoundtrack()
-    return()=>{audioRef.current.pause()}
+    else {enterFullscreen();void audioRef.current.startSoundtrack()}
+    return()=>{filmActive.current=false;audioRef.current.pause();if(fullscreenOwned.current&&document.fullscreenElement){fullscreenOwned.current=false;void document.exitFullscreen().catch(()=>{})}}
   },[film])
   return <div className={'app-shell theme-'+scene.theme+' scene-'+(index+1)+(film?' is-film':'')}>
     <Atmosphere night={scene.theme==='night'}/>
