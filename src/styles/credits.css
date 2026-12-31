@@ -81,3 +81,5 @@
 
 .credits-signature { font-style:italic;color:#f2c990;font-size:.9em }
 .credits-dialog .credits-signature { color:var(--berry) }
+
+.credits-copy .credits-section-title { font-size:clamp(30px,3.5vw,48px);line-height:1.15 }

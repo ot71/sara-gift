@@ -71,7 +71,7 @@ function Experience(){
   useEffect(()=>{
     if(!film)return
     if(startedOnNavigation.current)startedOnNavigation.current=false
-    else {enterFullscreen();void audioRef.current.startSoundtrack()}
+    else void audioRef.current.startSoundtrack()
     return()=>{filmActive.current=false;audioRef.current.pause();if(fullscreenOwned.current&&document.fullscreenElement){fullscreenOwned.current=false;void document.exitFullscreen().catch(()=>{})}}
   },[film])
   return <div className={'app-shell theme-'+scene.theme+' scene-'+(index+1)+(film?' is-film':'')}>

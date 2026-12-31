@@ -11,15 +11,18 @@ function CreditText({ messages, dialog = false }: { messages: Messages; dialog?:
   return <div className="credits-copy">
     <div className="credits-label">GÉNÉRIQUE DE FIN</div>
     <Title>{messages.final[0]}</Title>
-    {messages.credits.map((line, i) => <p key={i}>{line.split(/([*][*][^*]+[*][*])/g).map((part, j) =>
-      part.startsWith('**') && part.endsWith('**') ? <strong key={j}>{part.slice(2, -2)}</strong> : part
-    )}</p>)}
+    {messages.credits.map((line, i) => line.startsWith('### ')
+      ? <h3 className="credits-section-title" key={i}>{line.slice(4)}</h3>
+      : <p key={i}>{line.split(/([*][*][^*]+[*][*]|[*][^*]+[*])/g).map((part, j) =>
+        part.startsWith('**') && part.endsWith('**') ? <strong key={j}>{part.slice(2, -2)}</strong>
+          : part.startsWith('*') && part.endsWith('*') ? <em key={j}>{part.slice(1, -1)}</em> : part
+      )}</p>)}
     <div className="credits-ending">
       <span aria-hidden="true">✧</span>
       <ClosingTitle>{messages.final[1]}</ClosingTitle>
       {messages.finalClosing.map((line, i) => <p key={i}>{line}</p>)}
-      <p><strong>{messages.final[2]}</strong></p>
-      <p className="credits-signature">{messages.finalSignature}</p>
+      {messages.final[2] && <p><strong>{messages.final[2]}</strong></p>}
+      {messages.finalSignature && <p className="credits-signature">{messages.finalSignature}</p>}
       <small>FIN</small>
     </div>
   </div>
