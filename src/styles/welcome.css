@@ -1,0 +1,17 @@
+.welcome-reveal { position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;animation:welcome-away 3.2s ease both }
+.welcome-envelope { width:clamp(150px,37%,250px);height:auto;overflow:visible;filter:drop-shadow(0 12px 18px #9c52795c);animation:welcome-arrive .65s ease-out both }
+.welcome-flap { transform-box:fill-box;transform-origin:top center;animation:welcome-open 1.5s .5s ease-in-out both }
+.welcome-letter { animation:welcome-letter-rise 1.6s .6s ease-out both }
+.welcome-seal { animation:welcome-seal-fade .5s .6s ease both }
+.welcome-sparks { animation:welcome-sparkle 1.2s ease-in-out 2 alternate }
+@keyframes welcome-arrive { from { opacity:0;transform:translateY(12px) scale(.9) } to { opacity:1;transform:none } }
+@keyframes welcome-open { 0%,25% { transform:rotateX(0);opacity:1 } 65%,100% { transform:rotateX(180deg);opacity:0 } }
+@keyframes welcome-letter-rise { from { transform:translateY(24px);opacity:0 } 40% { opacity:1 } to { transform:translateY(-22px);opacity:1 } }
+@keyframes welcome-seal-fade { to { opacity:0 } }
+@keyframes welcome-sparkle { from { opacity:.45 } to { opacity:1 } }
+@keyframes welcome-away { 0%,70% { opacity:1 } 100% { opacity:0;visibility:hidden } }
+@media(prefers-reduced-motion:no-preference) {
+  .portal-visual>.magic-art { animation:welcome-portal-in 1.2s 1.8s ease both,orb-float 7s 3s ease-in-out infinite alternate }
+  @keyframes welcome-portal-in { from { opacity:0 } to { opacity:1 } }
+}
+@media(prefers-reduced-motion:reduce) { .welcome-reveal { display:none } }

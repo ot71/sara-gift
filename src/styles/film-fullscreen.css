@@ -1,0 +1,39 @@
+.app-shell.is-film { background:#211929;color:#ffead7;--ink:#ffead7;--muted:#e8c9bb;--line:#a77d9966;--glass:#302339 }
+.is-film .experience-main { padding:0;display:block;flex:1 0 auto }
+.is-film .scene-body { max-width:none;height:100svh }
+.is-film .site-header,.is-film .experience-footer { position:absolute;left:0;right:0;z-index:3;background:#211929e8 }
+.is-film .site-header { top:0 }
+.is-film .experience-footer { bottom:0;min-height:55px }
+.is-film .header-button,.is-film .brand,.is-film .chapter-indicator,.is-film .footer-actions { color:#ffe5c1 }
+.is-film .closing-scene { width:100%;height:100svh;min-height:0;position:relative;display:flex;flex-direction:column;gap:8px;padding:85px clamp(12px,3vw,48px) 65px;justify-items:stretch;background:radial-gradient(ellipse at 45% 35%,#543b61,#211929 75%);color:#ffead7 }
+.is-film .closing-scene>.eyebrow { color:#f2c990;flex:none }
+.is-film .film-credits { flex:1;min-height:0;display:flex;flex-direction:column;border-radius:12px;box-shadow:none }
+.is-film .credits-stage { flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+.is-film .credits-film { min-height:0;padding:12px }
+.is-film .credits-frame { flex:1;min-height:0;height:auto }
+.is-film .credits-reading { height:auto;min-height:0 }
+.is-film .credits-controls,.is-film .credits-help,.is-film .closing-actions { flex:none }
+.film-fullscreen { display:inline-flex;align-items:center;gap:6px;align-self:center;border:1px solid #a77d99;border-radius:22px;padding:7px 12px;font-size:12px;color:#ffe5c1;flex:none }
+.is-film .closing-star,.is-film .closing-secret { color:#ffe5c1 }
+.is-film .closing-scene:fullscreen,.is-film .closing-scene.film-expanded { padding:12px clamp(12px,3vw,48px);height:100%;width:100%;background:#211929 }
+.is-film .closing-scene.film-expanded:not(:fullscreen) { position:fixed;inset:0;z-index:10000;height:100dvh }
+@media(max-width:640px) {
+  .is-film .closing-scene { padding:65px 8px 54px;gap:4px }
+  .is-film .credits-stage { grid-template-columns:1fr;grid-template-rows:minmax(0,45%) minmax(0,55%) }
+  .is-film .credits-film { padding:5px 8px;gap:3px;border-right:0 }
+  .is-film .credits-film-caption strong { font-size:15px }
+  .is-film .credits-help { display:none }
+  .is-film .closing-actions { gap:4px }
+  .is-film .experience-footer { min-height:46px }
+}
+@media(max-height:500px) {
+  .is-film .site-header,.is-film .experience-footer { display:none }
+  .is-film .closing-scene { padding:5px 10px;height:100dvh }
+}
+
+.is-film .closing-scene { padding-bottom:105px }
+.is-film .experience-footer { pointer-events:none }
+.is-film .experience-footer > * { pointer-events:auto }
+.is-film .closing-scene:fullscreen,.is-film .closing-scene.film-expanded { padding-bottom:12px }
+@media(max-width:640px) { .is-film .closing-scene { padding-bottom:85px } }
+@media(max-height:500px) { .is-film .closing-scene { padding-bottom:5px } }

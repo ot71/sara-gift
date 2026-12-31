@@ -66,7 +66,7 @@ function Experience(){
     else void audioRef.current.startSoundtrack()
     return()=>{audioRef.current.pause()}
   },[film])
-  return <div className={'app-shell theme-'+scene.theme+' scene-'+(index+1)}>
+  return <div className={'app-shell theme-'+scene.theme+' scene-'+(index+1)+(film?' is-film':'')}>
     <Atmosphere night={scene.theme==='night'}/>
     <header className="site-header"><button className="brand" aria-label="Retour au portail" onClick={manager.restart}><span className="brand-mark"><StarMark size={22}/></span><span>SARA</span><i/><small>2027</small></button>
       <div className="header-center">A NEW YEAR EXPERIENCE</div><div className="header-actions"><SoundControl audio={audio} film={film}/>
